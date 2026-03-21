@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  auth:
+    build: ./services/auth
+    ports:
+      - "3001:3001"
+
+  chat:
+    build: ./services/chat
+    ports:
+      - "3002:3002"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4173:4173"
+    depends_on:
+      - auth
+      - chat
