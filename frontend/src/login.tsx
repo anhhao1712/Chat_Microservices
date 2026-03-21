@@ -5,7 +5,8 @@ export default function Login() {
   const [password, setPassword] = useState("");
 
   const handleLogin = async () => {
-    const res = await fetch("http://localhost:3001/auth/login", {
+    // Sử dụng biến môi trường lấy từ file .env
+    const res = await fetch(`${import.meta.env.VITE_API_URL}:3001/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -55,7 +56,7 @@ export default function Login() {
       <p>
         Chưa có tài khoản?{" "}
         <a href="/signin">Đăng ký</a>
-        </p>
+      </p>
     </div>
   );
 }

@@ -8,7 +8,8 @@ export default function Chat() {
 
   // load messages
   const loadMessages = async () => {
-    const res = await fetch("http://localhost:3002/chat/messages");
+    // Gọi API động
+    const res = await fetch(`${import.meta.env.VITE_API_URL}:3002/chat/messages`);
     const data = await res.json();
     setMessages(data);
   };
@@ -17,7 +18,8 @@ export default function Chat() {
   const sendMessage = async () => {
     if (!input) return;
 
-    await fetch("http://localhost:3002/chat/messages", {
+    // Gọi API động
+    await fetch(`${import.meta.env.VITE_API_URL}:3002/chat/messages`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
